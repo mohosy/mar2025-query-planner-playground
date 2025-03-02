@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Query Planner Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Query Planner Playground</h1>
+    <p>Explore how SQL clauses influence execution plans and estimated cost.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>SQL Input</h2>
+      <textarea id="query" rows="8">SELECT region, SUM(revenue) FROM orders WHERE status = 'PAID' GROUP BY region ORDER BY SUM(revenue) DESC LIMIT 10;</textarea>
+      <label>Table rows
+        <input id="rows" type="number" value="1500000" min="1000" step="1000" />
+      </label>
+      <label><input id="index" type="checkbox" checked /> Index on filter column</label>
+      <label><input id="partition" type="checkbox" /> Partition pruning enabled</label>
+      <button id="analyze">Analyze Plan</button>
+      <article class="stats">
+        <p>Estimated Cost: <strong id="cost">0</strong></p>
+        <p>Estimated Latency: <strong id="latency">0 ms</strong></p>
+        <p>Rows Examined: <strong id="examined">0</strong></p>
+      </article>
+    </section>
+
+    <section class="panel plan">
+      <h2>Plan Graph</h2>
+      <canvas id="canvas" width="820" height="320"></canvas>
+      <h3>Operator Breakdown</h3>
+      <ul id="ops"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
