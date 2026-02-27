@@ -10,3 +10,5 @@ A frontend SQL execution-plan visualizer that maps query structure to estimated 
 
 ## Run
 Open `index.html` in your browser.
+
+Review burst seed PR (2026-02-27).
